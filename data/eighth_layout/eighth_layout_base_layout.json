@@ -1,0 +1,40 @@
+{
+    "area_name": "Work Area",
+    "total_area": {
+        "width": 593,
+        "depth": 597
+    },
+    "objects": [
+        {
+            "object_coordinate": [
+                { "x": 515, "z": 405 },
+                { "x": 515, "z": 340 },
+                { "x": 515, "z": 275 },
+                { "x": 445, "z": 220 },
+                { "x": 375, "z": 275 },
+                { "x": 375, "z": 340 },
+                { "x": 375, "z": 405 }
+            ],
+            "id": "WB",
+            "object_type": "Workbench",
+            "object_count": 7,
+            "width":70,
+            "depth":60
+
+        },
+        {
+            "object_coordinate": [
+                { "x": 5, "z": 75 },
+                { "x": 5, "z": 150 },
+                { "x": 5, "z": 225 },
+                { "x": 5, "z": 300 }
+            ],
+            "id": "SH",
+            "object_type": "Shelf",
+            "object_count": 4,
+            "width":70,
+            "depth":70
+        }
+    ],
+    "total_object": 11
+}
