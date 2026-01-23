@@ -20,7 +20,7 @@ def inspect_pipeline():
     # 1. READ DATASET & PRINT RAW
     # =========================================================
     print("\n[Step 1] Loading Raw Dataset...")
-    raw_dataset = DatasetManager.load_dataset(config.data.dataset_path)
+    raw_dataset = DatasetManager.load_dataset(config.data.inf_data)
     
     print("\n--- First 3 Raw Samples ---")
     for i in range(min(3, len(raw_dataset))):
@@ -100,11 +100,11 @@ def inspect_pipeline():
     print("\n[Step 6] Sample Decoding Check...")
     print(f"Inspecting train_tokenized_dataset[0] IDs length: {len(train_tokenized[0]['input_ids'])}")
     
-    decoded_text = tokenizer.decode(train_tokenized[0]['input_ids'], skip_special_tokens=False)
+    decoded_text = tokenizer.decode(train_tokenized[3]['input_ids'], skip_special_tokens=False)
     
     print("\n## Decoded Text (Check for Special Tokens & Layout Format):")
     print("-" * 50)
-    print(decoded_text[:1000]) # Printing first 1000 chars to avoid flooding terminal
+    print(decoded_text[:2000]) # Printing first 1000 chars to avoid flooding terminal
     print("..." if len(decoded_text) > 1000 else "")
     print("-" * 50)
 

@@ -34,7 +34,7 @@ def build_model_and_tokenizer(config):
     model = AutoModelForCausalLM.from_pretrained(
         config.model.name,
         quantization_config=bnb_config,
-        device_map="auto" if config.training.device == "cuda" else None,
+        device_map={"": config.training.device},
         trust_remote_code=True
     )
 
@@ -64,7 +64,9 @@ def build_model_and_tokenizer(config):
     if len(tokenizer) > model.get_input_embeddings().weight.shape[0]:
         print(" #####  WARNING: Resizing the embedding matrix to match the tokenizer vocab size.")
         model.resize_token_embeddings(len(tokenizer))
-
+    
+    model.config.use_cache = config.training.use_cache
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     # 5. Prepare for k-bit training (Stabilizes norms for 4-bit/8-bit)
     model = prepare_model_for_kbit_training(model)
 

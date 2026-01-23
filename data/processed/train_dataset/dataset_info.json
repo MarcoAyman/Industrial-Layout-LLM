@@ -1,0 +1,64 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "area_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "total_area": {
+      "depth": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "width": {
+        "dtype": "int64",
+        "_type": "Value"
+      }
+    },
+    "objects": {
+      "feature": {
+        "depth": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "id": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "object_coordinate": {
+          "feature": {
+            "x": {
+              "dtype": "int64",
+              "_type": "Value"
+            },
+            "z": {
+              "dtype": "float64",
+              "_type": "Value"
+            }
+          },
+          "_type": "List"
+        },
+        "object_count": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "object_type": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "width": {
+          "dtype": "int64",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "total_object": {
+      "dtype": "int64",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

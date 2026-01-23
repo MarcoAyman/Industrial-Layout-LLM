@@ -9,8 +9,7 @@ class LayoutTokenizationFormatter:
     def tokenize_sample(self, sample):
         # 1. Normalize (using the processor class)
         normalized_sample = self.normalizer.normalize_sample(sample)
-        # Note: Your logic reassigned normalized_sample = sample immediately after
-        normalized_sample = sample 
+        
 
         # 2. Save the normalized sample as the response (label)
         response_json_str = str(normalized_sample).replace("'", '"')

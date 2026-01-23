@@ -1,0 +1,1263 @@
+{
+    "input_prompt": "specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117}], \"total_object\": 11}",
+    "ground_truth": {
+        "area_name": "Work Area",
+        "total_area": {
+            "depth": 1.0,
+            "width": 1.0
+        },
+        "objects": [
+            {
+                "depth": 0.1,
+                "id": "WB",
+                "object_coordinate": [
+                    {
+                        "x": 0.408,
+                        "z": 0.69
+                    },
+                    {
+                        "x": 0.535,
+                        "z": 0.69
+                    },
+                    {
+                        "x": 0.662,
+                        "z": 0.69
+                    },
+                    {
+                        "x": 0.775,
+                        "z": 0.563
+                    },
+                    {
+                        "x": 0.662,
+                        "z": 0.453
+                    },
+                    {
+                        "x": 0.535,
+                        "z": 0.453
+                    },
+                    {
+                        "x": 0.408,
+                        "z": 0.453
+                    }
+                ],
+                "object_count": 7,
+                "object_type": "Workbench",
+                "width": 0.117
+            },
+            {
+                "depth": 0.117,
+                "id": "SH",
+                "object_coordinate": [
+                    {
+                        "x": 0.025,
+                        "z": 0.462
+                    },
+                    {
+                        "x": 0.025,
+                        "z": 0.59
+                    },
+                    {
+                        "x": 0.025,
+                        "z": 0.718
+                    },
+                    {
+                        "x": 0.025,
+                        "z": 0.847
+                    }
+                ],
+                "object_count": 4,
+                "object_type": "Shelf",
+                "width": 0.117
+            }
+        ],
+        "total_object": 11
+    },
+    "raw_text": [
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.102, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.513, \"z\": 0.447}, {\"x\": 0.513, \"z\": 0.336}, {\"x\": 0.513, \"z\": 0.225}, {\"x\": 0.394, \"z\": 0.116}, {\"x\": 0.275, \"z\": 0.125}, {\"x\": 0.275, \"z\": 0.241}, {\"x\": 0.275, \"z\": 0.351}, {\"x\": 0.394, \"z\": 0.351}, {\"x\": 0.513, \"z\": 0.351}, {\"depth\": 0.117, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.018, \"z\": 0.046}, {\"x\": 0.018, \"z\": 0.163}, {\"x\": 0.018, \"z\": 0.281}, {\"x\": 0.018, \"z\": 0.398}, {\"depth\": 0.117, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.104, \"z\": 0.045}, {\"x\": 0.104, \"z\": 0.162}, {\"x\": 0.104, \"z\": 0.281}, {\"x\": 0.104, \"z\": 0.398}], \"total_object\": 4}, {\"depth\": 0.117, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.035, \"z\": 0.047}, {\"x\": 0.035, \"z\": 0.165}, {\"x\": 0.035, \"z\": 0.284}, {\"x\": 0.035, \"z\": 0.403}], \"total_object\": 4}, {\"depth\": 0.17, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.036, \"z\": 0.12}, {\"x\": 0.036, \"z\": 0.27}, {\"x\": 0.036, \"z\": 0.43}, {\"x\": 0.036, \"z\": 0.57}], \"total_object\": 4}, {\"depth\": 0.21, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.011, \"z\": 0.19}, {\"x\": 0.011, \"z\": 0.329}, {\"x\": 0.011, \"z\": 0.448}, {\"x\": 0.011, \"z\": 0.568}], \"total_object\": 4}, {\"depth\": 0.28, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.007, \"z\": 0.07}, {\"x\": 0.007, \"z\": 0.136}, {\"x\": 0.007, \"z\": 0.263}, {\"x\": 0.007, \"z\": 0.391}], \"total_object\": 4}, {\"depth\": 0.35, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.044, \"z\": 0.037}, {\"x\": 0.044, \"z\": 0.164}, {\"x\": 0.044, \"z\": 0.291}, {\"x\": 0.044, \"z\": 0.41}], \"total_object\": 4}, {\"depth\": 0.45, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.061, \"z\": 0.048}, {\"x\": 0.061, \"z\": 0.187}, {\"x\": 0.061, \"z\": 0.316}, {\"x\": 0.061, \"z\": 0.415}], \"total_object\": 4}, {\"depth\": 0.55, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.075, \"z\": 0.055}, {\"x\": 0.075, \"z\": 0.172}, {\"x\": 0.075, \"z\": 0.3}, {\"x\": 0.075, \"z\": 0.418}], \"total_object\": 4}, {\"depth\": 0.65, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.09, \"z\": 0.065}, {\"x\": 0.09, \"z\": 0.14}, {\"x\": 0.09, \"z\": 0.26}, {\"x\": 0.09, \"z\": 0.36}], \"total_object\": 4}, {\"depth\": 0.75, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.103, \"z\": 0.076}, {\"x\": 0.103, \"z\": 0.13}, {\"x\": 0.103, \"z\": 0.238}, {\"x\": 0.103, \"z\": 0.365}], \"total_object\": 4}, {\"depth\": 0.83, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.112, \"z\": 0.083}, {\"x\": 0.112, \"z\": 0.113}, {\"x\": 0.112, \"z\": 0.22}, {\"x\": 0.112, \"z\": 0.33}], \"total_object\": 4}, {\"depth\": 0.9, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.127, \"z\": 0.068}, {\"x\": 0.127, \"z\": 0.097}, {\"x\": 0.127, \"z\": 0.126}, {\"x\": 0.127, \"z\": 0.155}], \"total_object\": 4}, {\"depth\": 0.99, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.144, \"z\": 0.027}, {\"x\": 0.144, \"z\": 0.147}, {\"x\": 0.144, \"z\": 0.258}, {\"x\": 0.144, \"z\": 0.368}], \"total_object\": 4}, {\"depth\": 1.0, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.153, \"z\": 0.038}, {\"x\": 0.153, \"z\": 0.148}, {\"x\": 0.153, \"z\": 0.257}, {\"x\": 0.153, \"z\": 0.367}], \"total_object\": 4}, {\"depth\": 1.1, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.178, \"z\": 0.08}, {\"x\": 0.178, \"z\": 0.138}, {\"x\": 0.178, \"z\": 0.247}, {\"x\": 0.178, \"z\": 0.357}], \"total_object\": 4}, {\"depth\": 1.18, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.205, \"z\": 0.123}, {\"x\": 0.205, \"z\": 0.253}, {\"x\": 0.205, \"z\": 0.373}, {\"x\": 0.205, \"z\": 0.503}], \"total_object\": 4}, {\"depth\": 1.25, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.24, \"z\": 0.124}, {\"x\": 0.24, \"z\": 0.255}, {\"x\": 0.24, \"z\": 0.376}, {\"x\": 0.24, \"z\": 0.506}], \"total_object\": 4}, {\"depth\": 1.34, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.305, \"z\": 0.056}, {\"x\": 0.305, \"z\": 0.166}, {\"x\": 0.305, \"z\": 0.286}, {\"x\": 0.305, \"z\": 0.396}], \"total_object\": 4}, {\"depth\": 1.44, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.37, \"z\": 0.058}, {\"x\": 0.37, \"z\": 0.168}, {\"x\": 0.37, \"z\": 0.287}, {\"x\": 0.37, \"z\": 0.407}], \"total_object\": 4}, {\"depth\": 1.56, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.405, \"z\": 0.033}, {\"x\": 0.405, \"z\": 0.152}, {\"x\": 0.405, \"z\": 0.273}, {\"x\": 0.405, \"z\": 0.393}], \"total_object\": 4}, {\"depth\": 1.67, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.46, \"z\": 0.066}, {\"x\": 0.46, \"z\": 0.184}, {\"x\": 0.46, \"z\": 0.313}, {\"x\": 0.46, \"z\": 0.42}], \"total_object\": 4}, {\"depth\": 1.78, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.562, \"z\": 0.067}, {\"x\": 0.562, \"z\": 0.194}, {\"x\": 0.562, \"z\": 0.322}, {\"x\": 0.562, \"z\": 0.441}], \"total_object\": 4}, {\"depth\": 1.89, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.671, \"z\": 0.078}, {\"x\": 0.671, \"z\": 0.207}, {\"x\": 0.671, \"z\": 0.327}, {\"x\": 0.671, \"z\": 0.446}], \"total_object\": 4}, {\"depth\": 1.98, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.778, \"z\": 0.077}, {\"x\": 0.778, \"z\": 0.206}, {\"x\": 0.778, \"z\": 0.325}, {\"x\": 0.778, \"z\": 0.443}], \"total_object\": 4}, {\"depth\": 2.0, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.887, \"z\": 0.025}, {\"x\": 0.887, \"z\": 0.143}, {\"x\": 0.887, \"z\": 0.259}, {\"x\": 0.887, \"z\": 0.377}], \"total_object\": 4}, {\"depth\": 2.1, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.994, \"z\": 0.026}, {\"x\": 0.994, \"z\": 0.145}, {\"x\": 0.994, \"z\": 0.254}, {\"x\": 0.994, \"z\": 0.362}], \"total_object\": 4}, {\"depth\": 2.29, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.101, \"z\": 0.129}, {\"x\": 0.101, \"z\": 0.248}, {\"x\": 0.101, \"z\": 0.378}, {\"x\": 0.101, \"z\": 0.507}], \"total_object\": 4}, {\"depth\": 2.39, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.121, \"z\": 0.085}, {\"x\": 0.121, \"z\": 0.15}, {\"x\": 0.121, \"z\": 0.265}, {\"x\": 0.121, \"z\": 0.375}], \"total_object\": 4}, {\"depth\": 2.5, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.131, \"z\": 0.16}, {\"x\": 0.131, \"z\": 0.277}, {\"x\": 0.131, \"z\": 0.406}, {\"x\": 0.131, \"z\": 0.526}], \"total_object\": 4}, {\"depth\": 2.63, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.154, \"z\": 0.073}, {\"x\": 0.154, \"z\": 0.202}, {\"x\": 0.154, \"z\": 0.31}, {\"x\": 0.154, \"z\": 0.41}], \"total_object\": 4}, {\"depth\": 2.73, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.195, \"z\": 0.074}, {\"x\": 0.195, \"z\": 0.203}, {\"x\": 0.195, \"z\": 0.32}, {\"x\": 0.195, \"z\": 0.42}], \"total_object\": 4}, {\"depth\": 2.83, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.23, \"z\": 0.051}, {\"x\": 0.23, \"z\": 0.169}, {\"x\": 0.23, \"z\": 0.288}, {\"x\": 0.23, \"z\": 0.397}], \"total_object\": 4}, {\"depth\": 2.93, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.278, \"z\": 0.031}, {\"x\": 0.278, \"z\": 0.149}, {\"x\": 0.278, \"z\": 0.268}, {\"x\": 0.278, \"z\": 0.388}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.307, \"z\": 0.05}, {\"x\": 0.307, \"z\": 0.157}, {\"x\": 0.307, \"z\": 0.267}, {\"x\": 0.307, \"z\": 0.377}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.356, \"z\": 0.052}, {\"x\": 0.356, \"z\": 0.161}, {\"x\": 0.356, \"z\": 0.279}, {\"x\": 0.356, \"z\": 0.389}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.462, \"z\": 0.059}, {\"x\": 0.462, \"z\": 0.167}, {\"x\": 0.462, \"z\": 0.285}, {\"x\": 0.462, \"z\": 0.395}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.578, \"z\": 0.039}, {\"x\": 0.578, \"z\": 0.158}, {\"x\": 0.578, \"z\": 0.276}, {\"x\": 0.578, \"z\": 0.385}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.688, \"z\": 0.039}, {\"x\": 0.688, \"z\": 0.158}, {\"x\": 0.688, \"z\": 0.276}, {\"x\": 0.688, \"z\": 0.385}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.8, \"z\": 0.034}, {\"x\": 0.8, \"z\": 0.151}, {\"x\": 0.8, \"z\": 0.269}, {\"x\": 0.8, \"z\": 0.386}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.88, \"z\": 0.04}, {\"x\": 0.88, \"z\": 0.142}, {\"x\": 0.88, \"z\": 0.271}, {\"x\": 0.88, \"z\": 0.411}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.988, \"z\": 0.023}, {\"x\": 0.988, \"z\": 0.141}, {\"x\": 0.988, \"z\": 0.261}, {\"x\": 0.988, \"z\": 0.371}], \"total_object\": 4}, {\"depth\": 2.99, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.998, \"z\": 0.019}, {\"x\": 0.998, \"z\": 0.128}, {\"x\": 0.998, \"z\": 0.256}, {\"x\": 0.998, \"z",
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.09, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.522, \"z\": 0.464}, {\"x\": 0.522, \"z\": 0.354}, {\"x\": 0.522, \"z\": 0.245}, {\"x\": 0.404, \"z\": 0.136}, {\"x\": 0.285, \"z\": 0.245}, {\"x\": 0.285, \"z\": 0.354}, {\"x\": 0.285, \"z\": 0.464}], \"object_count\": 7, \"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.011, \"z\": 0.044}, {\"x\": 0.011, \"z\": 0.169}, {\"x\": 0.011, \"z\": 0.284}, {\"x\": 0.011, \"z\": 0.39}], \"object_count\": 4, \"object_type\": \"Shelf\", \"width\": 0.117}], \"total_object\": 11}",
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.102, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.695, \"z\": 0.464}, {\"x\": 0.695, \"z\": 0.351}, {\"x\": 0.695, \"z\": 0.249}, {\"x\": 0.576, \"z\": 0.144}, {\"x\": 0.457, \"z\": 0.249}, {\"x\": 0.457, \"z\": 0.351}, {\"x\": 0.457, \"z\": 0.464}], \"object_count\": 7, \"object_type\": \"Workbench\", \"width\": 0.117}, {\"depth\": 0.117, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.011, \"z\": 0.046}, {\"x\": 0.011, \"z\": 0.163}, {\"x\": 0.011, \"z\": 0.279}, {\"x\": 0.011, \"z\": 0.386}], \"object_count\": 4, \"object_type\": \"Shelf\", \"width\": 0.117}], \"total_object\": 11}"
+    ],
+    "json_output": {
+        "json_output1": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.102,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.513,
+                            "z": 0.447
+                        },
+                        {
+                            "x": 0.513,
+                            "z": 0.336
+                        },
+                        {
+                            "x": 0.513,
+                            "z": 0.225
+                        },
+                        {
+                            "x": 0.394,
+                            "z": 0.116
+                        },
+                        {
+                            "x": 0.275,
+                            "z": 0.125
+                        },
+                        {
+                            "x": 0.275,
+                            "z": 0.241
+                        },
+                        {
+                            "x": 0.275,
+                            "z": 0.351
+                        },
+                        {
+                            "x": 0.394,
+                            "z": 0.351
+                        },
+                        {
+                            "x": 0.513,
+                            "z": 0.351
+                        },
+                        {
+                            "depth": 0.117,
+                            "id": "SH",
+                            "object_coordinate": [
+                                {
+                                    "x": 0.018,
+                                    "z": 0.046
+                                },
+                                {
+                                    "x": 0.018,
+                                    "z": 0.163
+                                },
+                                {
+                                    "x": 0.018,
+                                    "z": 0.281
+                                },
+                                {
+                                    "x": 0.018,
+                                    "z": 0.398
+                                },
+                                {
+                                    "depth": 0.117,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.104,
+                                            "z": 0.045
+                                        },
+                                        {
+                                            "x": 0.104,
+                                            "z": 0.162
+                                        },
+                                        {
+                                            "x": 0.104,
+                                            "z": 0.281
+                                        },
+                                        {
+                                            "x": 0.104,
+                                            "z": 0.398
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.117,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.035,
+                                            "z": 0.047
+                                        },
+                                        {
+                                            "x": 0.035,
+                                            "z": 0.165
+                                        },
+                                        {
+                                            "x": 0.035,
+                                            "z": 0.284
+                                        },
+                                        {
+                                            "x": 0.035,
+                                            "z": 0.403
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.17,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.036,
+                                            "z": 0.12
+                                        },
+                                        {
+                                            "x": 0.036,
+                                            "z": 0.27
+                                        },
+                                        {
+                                            "x": 0.036,
+                                            "z": 0.43
+                                        },
+                                        {
+                                            "x": 0.036,
+                                            "z": 0.57
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.21,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.011,
+                                            "z": 0.19
+                                        },
+                                        {
+                                            "x": 0.011,
+                                            "z": 0.329
+                                        },
+                                        {
+                                            "x": 0.011,
+                                            "z": 0.448
+                                        },
+                                        {
+                                            "x": 0.011,
+                                            "z": 0.568
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.28,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.007,
+                                            "z": 0.07
+                                        },
+                                        {
+                                            "x": 0.007,
+                                            "z": 0.136
+                                        },
+                                        {
+                                            "x": 0.007,
+                                            "z": 0.263
+                                        },
+                                        {
+                                            "x": 0.007,
+                                            "z": 0.391
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.35,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.044,
+                                            "z": 0.037
+                                        },
+                                        {
+                                            "x": 0.044,
+                                            "z": 0.164
+                                        },
+                                        {
+                                            "x": 0.044,
+                                            "z": 0.291
+                                        },
+                                        {
+                                            "x": 0.044,
+                                            "z": 0.41
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.45,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.061,
+                                            "z": 0.048
+                                        },
+                                        {
+                                            "x": 0.061,
+                                            "z": 0.187
+                                        },
+                                        {
+                                            "x": 0.061,
+                                            "z": 0.316
+                                        },
+                                        {
+                                            "x": 0.061,
+                                            "z": 0.415
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.55,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.075,
+                                            "z": 0.055
+                                        },
+                                        {
+                                            "x": 0.075,
+                                            "z": 0.172
+                                        },
+                                        {
+                                            "x": 0.075,
+                                            "z": 0.3
+                                        },
+                                        {
+                                            "x": 0.075,
+                                            "z": 0.418
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.65,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.09,
+                                            "z": 0.065
+                                        },
+                                        {
+                                            "x": 0.09,
+                                            "z": 0.14
+                                        },
+                                        {
+                                            "x": 0.09,
+                                            "z": 0.26
+                                        },
+                                        {
+                                            "x": 0.09,
+                                            "z": 0.36
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.75,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.103,
+                                            "z": 0.076
+                                        },
+                                        {
+                                            "x": 0.103,
+                                            "z": 0.13
+                                        },
+                                        {
+                                            "x": 0.103,
+                                            "z": 0.238
+                                        },
+                                        {
+                                            "x": 0.103,
+                                            "z": 0.365
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.83,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.112,
+                                            "z": 0.083
+                                        },
+                                        {
+                                            "x": 0.112,
+                                            "z": 0.113
+                                        },
+                                        {
+                                            "x": 0.112,
+                                            "z": 0.22
+                                        },
+                                        {
+                                            "x": 0.112,
+                                            "z": 0.33
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.9,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.127,
+                                            "z": 0.068
+                                        },
+                                        {
+                                            "x": 0.127,
+                                            "z": 0.097
+                                        },
+                                        {
+                                            "x": 0.127,
+                                            "z": 0.126
+                                        },
+                                        {
+                                            "x": 0.127,
+                                            "z": 0.155
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 0.99,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.144,
+                                            "z": 0.027
+                                        },
+                                        {
+                                            "x": 0.144,
+                                            "z": 0.147
+                                        },
+                                        {
+                                            "x": 0.144,
+                                            "z": 0.258
+                                        },
+                                        {
+                                            "x": 0.144,
+                                            "z": 0.368
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.0,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.153,
+                                            "z": 0.038
+                                        },
+                                        {
+                                            "x": 0.153,
+                                            "z": 0.148
+                                        },
+                                        {
+                                            "x": 0.153,
+                                            "z": 0.257
+                                        },
+                                        {
+                                            "x": 0.153,
+                                            "z": 0.367
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.1,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.178,
+                                            "z": 0.08
+                                        },
+                                        {
+                                            "x": 0.178,
+                                            "z": 0.138
+                                        },
+                                        {
+                                            "x": 0.178,
+                                            "z": 0.247
+                                        },
+                                        {
+                                            "x": 0.178,
+                                            "z": 0.357
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.18,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.205,
+                                            "z": 0.123
+                                        },
+                                        {
+                                            "x": 0.205,
+                                            "z": 0.253
+                                        },
+                                        {
+                                            "x": 0.205,
+                                            "z": 0.373
+                                        },
+                                        {
+                                            "x": 0.205,
+                                            "z": 0.503
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.25,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.24,
+                                            "z": 0.124
+                                        },
+                                        {
+                                            "x": 0.24,
+                                            "z": 0.255
+                                        },
+                                        {
+                                            "x": 0.24,
+                                            "z": 0.376
+                                        },
+                                        {
+                                            "x": 0.24,
+                                            "z": 0.506
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.34,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.305,
+                                            "z": 0.056
+                                        },
+                                        {
+                                            "x": 0.305,
+                                            "z": 0.166
+                                        },
+                                        {
+                                            "x": 0.305,
+                                            "z": 0.286
+                                        },
+                                        {
+                                            "x": 0.305,
+                                            "z": 0.396
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.44,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.37,
+                                            "z": 0.058
+                                        },
+                                        {
+                                            "x": 0.37,
+                                            "z": 0.168
+                                        },
+                                        {
+                                            "x": 0.37,
+                                            "z": 0.287
+                                        },
+                                        {
+                                            "x": 0.37,
+                                            "z": 0.407
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.56,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.405,
+                                            "z": 0.033
+                                        },
+                                        {
+                                            "x": 0.405,
+                                            "z": 0.152
+                                        },
+                                        {
+                                            "x": 0.405,
+                                            "z": 0.273
+                                        },
+                                        {
+                                            "x": 0.405,
+                                            "z": 0.393
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.67,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.46,
+                                            "z": 0.066
+                                        },
+                                        {
+                                            "x": 0.46,
+                                            "z": 0.184
+                                        },
+                                        {
+                                            "x": 0.46,
+                                            "z": 0.313
+                                        },
+                                        {
+                                            "x": 0.46,
+                                            "z": 0.42
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.78,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.562,
+                                            "z": 0.067
+                                        },
+                                        {
+                                            "x": 0.562,
+                                            "z": 0.194
+                                        },
+                                        {
+                                            "x": 0.562,
+                                            "z": 0.322
+                                        },
+                                        {
+                                            "x": 0.562,
+                                            "z": 0.441
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.89,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.671,
+                                            "z": 0.078
+                                        },
+                                        {
+                                            "x": 0.671,
+                                            "z": 0.207
+                                        },
+                                        {
+                                            "x": 0.671,
+                                            "z": 0.327
+                                        },
+                                        {
+                                            "x": 0.671,
+                                            "z": 0.446
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 1.98,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.778,
+                                            "z": 0.077
+                                        },
+                                        {
+                                            "x": 0.778,
+                                            "z": 0.206
+                                        },
+                                        {
+                                            "x": 0.778,
+                                            "z": 0.325
+                                        },
+                                        {
+                                            "x": 0.778,
+                                            "z": 0.443
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.0,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.887,
+                                            "z": 0.025
+                                        },
+                                        {
+                                            "x": 0.887,
+                                            "z": 0.143
+                                        },
+                                        {
+                                            "x": 0.887,
+                                            "z": 0.259
+                                        },
+                                        {
+                                            "x": 0.887,
+                                            "z": 0.377
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.1,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.994,
+                                            "z": 0.026
+                                        },
+                                        {
+                                            "x": 0.994,
+                                            "z": 0.145
+                                        },
+                                        {
+                                            "x": 0.994,
+                                            "z": 0.254
+                                        },
+                                        {
+                                            "x": 0.994,
+                                            "z": 0.362
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.29,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.101,
+                                            "z": 0.129
+                                        },
+                                        {
+                                            "x": 0.101,
+                                            "z": 0.248
+                                        },
+                                        {
+                                            "x": 0.101,
+                                            "z": 0.378
+                                        },
+                                        {
+                                            "x": 0.101,
+                                            "z": 0.507
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.39,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.121,
+                                            "z": 0.085
+                                        },
+                                        {
+                                            "x": 0.121,
+                                            "z": 0.15
+                                        },
+                                        {
+                                            "x": 0.121,
+                                            "z": 0.265
+                                        },
+                                        {
+                                            "x": 0.121,
+                                            "z": 0.375
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.5,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.131,
+                                            "z": 0.16
+                                        },
+                                        {
+                                            "x": 0.131,
+                                            "z": 0.277
+                                        },
+                                        {
+                                            "x": 0.131,
+                                            "z": 0.406
+                                        },
+                                        {
+                                            "x": 0.131,
+                                            "z": 0.526
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.63,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.154,
+                                            "z": 0.073
+                                        },
+                                        {
+                                            "x": 0.154,
+                                            "z": 0.202
+                                        },
+                                        {
+                                            "x": 0.154,
+                                            "z": 0.31
+                                        },
+                                        {
+                                            "x": 0.154,
+                                            "z": 0.41
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.73,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.195,
+                                            "z": 0.074
+                                        },
+                                        {
+                                            "x": 0.195,
+                                            "z": 0.203
+                                        },
+                                        {
+                                            "x": 0.195,
+                                            "z": 0.32
+                                        },
+                                        {
+                                            "x": 0.195,
+                                            "z": 0.42
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.83,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.23,
+                                            "z": 0.051
+                                        },
+                                        {
+                                            "x": 0.23,
+                                            "z": 0.169
+                                        },
+                                        {
+                                            "x": 0.23,
+                                            "z": 0.288
+                                        },
+                                        {
+                                            "x": 0.23,
+                                            "z": 0.397
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.93,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.278,
+                                            "z": 0.031
+                                        },
+                                        {
+                                            "x": 0.278,
+                                            "z": 0.149
+                                        },
+                                        {
+                                            "x": 0.278,
+                                            "z": 0.268
+                                        },
+                                        {
+                                            "x": 0.278,
+                                            "z": 0.388
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "SH",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.307,
+                                            "z": 0.05
+                                        },
+                                        {
+                                            "x": 0.307,
+                                            "z": 0.157
+                                        },
+                                        {
+                                            "x": 0.307,
+                                            "z": 0.267
+                                        },
+                                        {
+                                            "x": 0.307,
+                                            "z": 0.377
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.356,
+                                            "z": 0.052
+                                        },
+                                        {
+                                            "x": 0.356,
+                                            "z": 0.161
+                                        },
+                                        {
+                                            "x": 0.356,
+                                            "z": 0.279
+                                        },
+                                        {
+                                            "x": 0.356,
+                                            "z": 0.389
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.462,
+                                            "z": 0.059
+                                        },
+                                        {
+                                            "x": 0.462,
+                                            "z": 0.167
+                                        },
+                                        {
+                                            "x": 0.462,
+                                            "z": 0.285
+                                        },
+                                        {
+                                            "x": 0.462,
+                                            "z": 0.395
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.578,
+                                            "z": 0.039
+                                        },
+                                        {
+                                            "x": 0.578,
+                                            "z": 0.158
+                                        },
+                                        {
+                                            "x": 0.578,
+                                            "z": 0.276
+                                        },
+                                        {
+                                            "x": 0.578,
+                                            "z": 0.385
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.688,
+                                            "z": 0.039
+                                        },
+                                        {
+                                            "x": 0.688,
+                                            "z": 0.158
+                                        },
+                                        {
+                                            "x": 0.688,
+                                            "z": 0.276
+                                        },
+                                        {
+                                            "x": 0.688,
+                                            "z": 0.385
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.8,
+                                            "z": 0.034
+                                        },
+                                        {
+                                            "x": 0.8,
+                                            "z": 0.151
+                                        },
+                                        {
+                                            "x": 0.8,
+                                            "z": 0.269
+                                        },
+                                        {
+                                            "x": 0.8,
+                                            "z": 0.386
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.88,
+                                            "z": 0.04
+                                        },
+                                        {
+                                            "x": 0.88,
+                                            "z": 0.142
+                                        },
+                                        {
+                                            "x": 0.88,
+                                            "z": 0.271
+                                        },
+                                        {
+                                            "x": 0.88,
+                                            "z": 0.411
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.988,
+                                            "z": 0.023
+                                        },
+                                        {
+                                            "x": 0.988,
+                                            "z": 0.141
+                                        },
+                                        {
+                                            "x": 0.988,
+                                            "z": 0.261
+                                        },
+                                        {
+                                            "x": 0.988,
+                                            "z": 0.371
+                                        }
+                                    ],
+                                    "total_object": 4
+                                },
+                                {
+                                    "depth": 2.99,
+                                    "id": "WB",
+                                    "object_coordinate": [
+                                        {
+                                            "x": 0.998,
+                                            "z": 0.019
+                                        },
+                                        {
+                                            "x": 0.998,
+                                            "z": 0.128
+                                        },
+                                        {
+                                            "x": 0.998,
+                                            "z": 0.256
+                                        },
+                                        {
+                                            "x": 0.998
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "json_output2": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.09,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.522,
+                            "z": 0.464
+                        },
+                        {
+                            "x": 0.522,
+                            "z": 0.354
+                        },
+                        {
+                            "x": 0.522,
+                            "z": 0.245
+                        },
+                        {
+                            "x": 0.404,
+                            "z": 0.136
+                        },
+                        {
+                            "x": 0.285,
+                            "z": 0.245
+                        },
+                        {
+                            "x": 0.285,
+                            "z": 0.354
+                        },
+                        {
+                            "x": 0.285,
+                            "z": 0.464
+                        }
+                    ],
+                    "object_count": 7,
+                    "object_type": "Workbench",
+                    "width": 0.117
+                },
+                {
+                    "depth": 0.117,
+                    "id": "SH",
+                    "object_coordinate": [
+                        {
+                            "x": 0.011,
+                            "z": 0.044
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.169
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.284
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.39
+                        }
+                    ],
+                    "object_count": 4,
+                    "object_type": "Shelf",
+                    "width": 0.117
+                }
+            ],
+            "total_object": 11
+        },
+        "json_output3": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.102,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.695,
+                            "z": 0.464
+                        },
+                        {
+                            "x": 0.695,
+                            "z": 0.351
+                        },
+                        {
+                            "x": 0.695,
+                            "z": 0.249
+                        },
+                        {
+                            "x": 0.576,
+                            "z": 0.144
+                        },
+                        {
+                            "x": 0.457,
+                            "z": 0.249
+                        },
+                        {
+                            "x": 0.457,
+                            "z": 0.351
+                        },
+                        {
+                            "x": 0.457,
+                            "z": 0.464
+                        }
+                    ],
+                    "object_count": 7,
+                    "object_type": "Workbench",
+                    "width": 0.117
+                },
+                {
+                    "depth": 0.117,
+                    "id": "SH",
+                    "object_coordinate": [
+                        {
+                            "x": 0.011,
+                            "z": 0.046
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.163
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.279
+                        },
+                        {
+                            "x": 0.011,
+                            "z": 0.386
+                        }
+                    ],
+                    "object_count": 4,
+                    "object_type": "Shelf",
+                    "width": 0.117
+                }
+            ],
+            "total_object": 11
+        }
+    }
+}

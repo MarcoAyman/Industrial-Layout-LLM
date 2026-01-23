@@ -1,0 +1,154 @@
+_wandb:
+    value:
+        cli_version: 0.24.0
+        e:
+            8xf5wkckg268g0bzuu2e62cb0pdl48ur:
+                codePath: Downloads/Master Degree/layout-llm-industrial/run_train.py
+                codePathLocal: run_train.py
+                cpu_count: 8
+                cpu_count_logical: 16
+                cudaVersion: "12.8"
+                disk:
+                    /:
+                        total: "1005867986944"
+                        used: "179706494976"
+                email: mhanna8599@gmail.com
+                executable: /home/marco-hanna/my_environments/env_tst/bin/python
+                git:
+                    remote: https://github.com/MarcoAyman/sql-practice
+                gpu: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Blackwell
+                      cudaCores: 5888
+                      memoryTotal: "12820938752"
+                      name: NVIDIA GeForce RTX 5070 Ti Laptop GPU
+                      uuid: GPU-4f6b2e68-fc5c-8236-2234-abd9f3a2a3b0
+                host: Eng-Marco-Nitro
+                memory:
+                    total: "32899342336"
+                os: Linux-6.14.0-37-generic-x86_64-with-glibc2.39
+                program: /home/marco-hanna/Downloads/Master Degree/layout-llm-industrial/run_train.py
+                python: CPython 3.11.14
+                root: /home/marco-hanna/Downloads/Master Degree/layout-llm-industrial
+                startedAt: "2026-01-22T13:07:09.352667Z"
+                writerId: 8xf5wkckg268g0bzuu2e62cb0pdl48ur
+        m:
+            - "1": steps/raw
+              "6":
+                - 3
+              "7": []
+            - "1": steps/accumulated
+              "6":
+                - 3
+              "7": []
+            - "1": train/loss_raw
+              "5": 1
+              "6":
+                - 1
+                - 3
+              "7": []
+            - "1": train/loss_after_accum
+              "5": 2
+              "6":
+                - 1
+                - 3
+              "7": []
+        python_version: 3.11.14
+        t:
+            "1":
+                - 1
+                - 5
+                - 11
+                - 41
+                - 49
+                - 51
+                - 53
+                - 71
+                - 98
+            "2":
+                - 1
+                - 5
+                - 11
+                - 41
+                - 49
+                - 51
+                - 53
+                - 71
+                - 98
+            "3":
+                - 7
+                - 16
+            "4": 3.11.14
+            "5": 0.24.0
+            "6": 4.57.3
+            "12": 0.24.0
+            "13": linux-x86_64
+data:
+    value:
+        chunk_size: 2048
+        inf_data: data/processed/inference_dataset
+        raw_data: data/raw_data
+        train_data: data/processed/train_dataset
+        train_inf_split: 0.95
+        train_split: 0.95
+        val_split: 0.05
+inference:
+    value:
+        benchmarking:
+            num_samples: 2
+            repair_json: true
+            save_raw_output: true
+        generation:
+            do_sample: true
+            max_new_tokens: 4000
+            repetition_penalty: 1.1
+            temperature: 0.1
+            top_p: 0.9
+        inference_results: inference_results
+        load_in_4bit: true
+        load_in_8bit: false
+        model_path: final_model_adapters
+        prompt:
+            data_to_save:
+                ground_truth: true
+                input_prompt: true
+                json_output: true
+            system_instruction: |
+                Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of "object_coordinates" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.
+        test_dataset_path: data/processed/inference_dataset
+        use_cache: true
+lora:
+    value:
+        bias: none
+        lora_alpha: 16
+        lora_dropout: 0
+        r: 16
+        target_modules:
+            - q_proj
+            - k_proj
+            - v_proj
+            - o_proj
+model:
+    value:
+        load_in_4bit: true
+        load_in_8bit: false
+        max_seq_length: 2048
+        name: meta-llama/Llama-3.2-1B-Instruct
+training:
+    value:
+        checkpoints_dir: checkpoints
+        device: cuda
+        gamma: 0.1
+        gradient_accumulation_steps: 8
+        gradient_clipping: true
+        gradient_clipping_threshold: 1
+        lr: 0.0001
+        mixed_precision: true
+        num_epochs: 1
+        output_dir: final_model
+        per_device_train_batch_size: 2
+        training_results: training_results
+        use_cache: false
+        val_batch_size: 2
+        weight_decay: 0.01

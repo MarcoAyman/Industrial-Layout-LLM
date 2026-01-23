@@ -1,0 +1,328 @@
+{
+    "input_prompt": "specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"object_type\": \"Workbench\"}, {\"id\": \"SH\", \"object_count\": 4}], \"total_object\": 11}",
+    "ground_truth": {
+        "area_name": "Work Area",
+        "total_area": {
+            "depth": 1.0,
+            "width": 1.0
+        },
+        "objects": [
+            {
+                "depth": 0.101,
+                "id": "WB",
+                "object_coordinate": [
+                    {
+                        "x": 0.841,
+                        "z": 0.471
+                    },
+                    {
+                        "x": 0.841,
+                        "z": 0.362
+                    },
+                    {
+                        "x": 0.841,
+                        "z": 0.253
+                    },
+                    {
+                        "x": 0.723,
+                        "z": 0.161
+                    },
+                    {
+                        "x": 0.605,
+                        "z": 0.253
+                    },
+                    {
+                        "x": 0.605,
+                        "z": 0.362
+                    },
+                    {
+                        "x": 0.605,
+                        "z": 0.471
+                    }
+                ],
+                "object_count": 7,
+                "object_type": "Workbench",
+                "width": 0.118
+            },
+            {
+                "depth": 0.117,
+                "id": "SH",
+                "object_coordinate": [
+                    {
+                        "x": 0.022,
+                        "z": 0.04
+                    },
+                    {
+                        "x": 0.022,
+                        "z": 0.166
+                    },
+                    {
+                        "x": 0.022,
+                        "z": 0.291
+                    },
+                    {
+                        "x": 0.022,
+                        "z": 0.417
+                    }
+                ],
+                "object_count": 4,
+                "object_type": "Shelf",
+                "width": 0.118
+            }
+        ],
+        "total_object": 11
+    },
+    "raw_text": [
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"object_type\": \"Workbench\"}, {\"id\": \"SH\", \"object_count\": 4}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.464, \"z\": 0.394}, {\"x\": 0.464, \"z\": 0.285}, {\"x\": 0.464, \"z\": 0.184}, {\"x\": 0.35, \"z\": 0.191}, {\"x\": 0.235, \"z\": 0.284}, {\"x\": 0.235, \"z\": 0.395}, {\"x\": 0.235, \"z\": 0.505}], \"object_count\": 7, \"object_type\": \"Workbench\", \"width\": 0.102}, {\"depth\": 0.12, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.005, \"z\": 0.046}, {\"x\": 0.005, \"z\": 0.156}, {\"x\": 0.005, \"z\": 0.265}, {\"x\": 0.005, \"z\": 0.375}], \"object_count\": 4, \"object_type\": \"Shelf\", \"width\": 0.12}], \"total_object\": 11}",
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"object_type\": \"Workbench\"}, {\"id\": \"SH\", \"object_count\": 4}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.464, \"z\": 0.394}, {\"x\": 0.464, \"z\": 0.286}, {\"x\": 0.464, \"z\": 0.176}, {\"x\": 0.35, \"z\": 0.267}, {\"x\": 0.35, \"z\": 0.368}, {\"x\": 0.35, \"z\": 0.479}, {\"x\": 0.35, \"z\": 0.59}, {\"x\": 0.35, \"z\": 0.71}, {\"x\": 0.35, \"z\": 0.822}, {\"x\": 0.464, \"z\": 0.822}, {\"x\": 0.564, \"z\": 0.822}, {\"x\": 0.674, \"z\": 0.822}, {\"x\": 0.784, \"z\": 0.822}, {\"depth\": 0.101}, \"object_id\": \"WB\", \"object_type\": \"Workbench\", \"zone_id\": \"WB\", \"width\": 0.103}, {\"depth\": 0.12, \"object_coordinate\": [{\"x\": 0.018, \"z\": 0.456}, {\"x\": 0.018, \"z\": 0.575}, {\"x\": 0.018, \"z\": 0.705}, {\"x\": 0.018, \"z\": 0.835}], \"object_count\": 4, \"object_id\": \"SH\", \"object_type\": \"Shelf\", \"zone_id\": \"SH\", \"width\": 0.103}], \"total_object\": 11}",
+        "system Design and generate a 2D industrial work area layout in JSON structure.  The work area consists of two objects: a workbench and a shelf.  Each object is defined by a list of \"object_coordinates\" rather than polygon vertices.  Ensure objects do not overlap and follow these arrangement constraints:  workbenches must follow a U-shaped arrangement to support workflow efficiency with adjustable spacing,  and shelves must follow a linear arrangement, either horizontally or vertically aligned along the boundary.  You must also match any specifications passed by the user in a JSON structure when they exist.\nuser specifications: {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"object_type\": \"Workbench\"}, {\"id\": \"SH\", \"object_count\": 4}], \"total_object\": 11}assistant {\"area_name\": \"Work Area\", \"total_area\": {\"depth\": 1.0, \"width\": 1.0}, \"objects\": [{\"depth\": 0.101, \"id\": \"WB\", \"object_coordinate\": [{\"x\": 0.449, \"z\": 0.366}, {\"x\": 0.449, \"z\": 0.266}, {\"x\": 0.449, \"z\": 0.156}, {\"x\": 0.38, \"z\": 0.147}, {\"x\": 0.29, \"z\": 0.156}, {\"x\": 0.29, \"z\": 0.266}, {\"x\": 0.29, \"z\": 0.366}], \"object_count\": 7, \"object_type\": \"Workbench\", \"width\": 0.103}, {\"depth\": 0.12, \"id\": \"SH\", \"object_coordinate\": [{\"x\": 0.005, \"z\": 0.046}, {\"x\": 0.005, \"z\": 0.155}, {\"x\": 0.005, \"z\": 0.264}, {\"x\": 0.005, \"z\": 0.373}], \"object_count\": 4, \"object_type\": \"Shelf\", \"width\": 0.123}], \"total_object\": 11}"
+    ],
+    "json_output": {
+        "json_output1": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.101,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.464,
+                            "z": 0.394
+                        },
+                        {
+                            "x": 0.464,
+                            "z": 0.285
+                        },
+                        {
+                            "x": 0.464,
+                            "z": 0.184
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.191
+                        },
+                        {
+                            "x": 0.235,
+                            "z": 0.284
+                        },
+                        {
+                            "x": 0.235,
+                            "z": 0.395
+                        },
+                        {
+                            "x": 0.235,
+                            "z": 0.505
+                        }
+                    ],
+                    "object_count": 7,
+                    "object_type": "Workbench",
+                    "width": 0.102
+                },
+                {
+                    "depth": 0.12,
+                    "id": "SH",
+                    "object_coordinate": [
+                        {
+                            "x": 0.005,
+                            "z": 0.046
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.156
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.265
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.375
+                        }
+                    ],
+                    "object_count": 4,
+                    "object_type": "Shelf",
+                    "width": 0.12
+                }
+            ],
+            "total_object": 11
+        },
+        "json_output2": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.101,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.464,
+                            "z": 0.394
+                        },
+                        {
+                            "x": 0.464,
+                            "z": 0.286
+                        },
+                        {
+                            "x": 0.464,
+                            "z": 0.176
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.267
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.368
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.479
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.59
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.71
+                        },
+                        {
+                            "x": 0.35,
+                            "z": 0.822
+                        },
+                        {
+                            "x": 0.464,
+                            "z": 0.822
+                        },
+                        {
+                            "x": 0.564,
+                            "z": 0.822
+                        },
+                        {
+                            "x": 0.674,
+                            "z": 0.822
+                        },
+                        {
+                            "x": 0.784,
+                            "z": 0.822
+                        },
+                        {
+                            "depth": 0.101
+                        },
+                        "object_id\": \"WB",
+                        "object_type\": \"Workbench",
+                        "zone_id\": \"WB",
+                        "width",
+                        0.103
+                    ]
+                },
+                {
+                    "depth": 0.12,
+                    "object_coordinate": [
+                        {
+                            "x": 0.018,
+                            "z": 0.456
+                        },
+                        {
+                            "x": 0.018,
+                            "z": 0.575
+                        },
+                        {
+                            "x": 0.018,
+                            "z": 0.705
+                        },
+                        {
+                            "x": 0.018,
+                            "z": 0.835
+                        }
+                    ],
+                    "object_count": 4,
+                    "object_id": "SH",
+                    "object_type": "Shelf",
+                    "zone_id": "SH",
+                    "width": 0.103
+                }
+            ],
+            "total_object": 11
+        },
+        "json_output3": {
+            "area_name": "Work Area",
+            "total_area": {
+                "depth": 1.0,
+                "width": 1.0
+            },
+            "objects": [
+                {
+                    "depth": 0.101,
+                    "id": "WB",
+                    "object_coordinate": [
+                        {
+                            "x": 0.449,
+                            "z": 0.366
+                        },
+                        {
+                            "x": 0.449,
+                            "z": 0.266
+                        },
+                        {
+                            "x": 0.449,
+                            "z": 0.156
+                        },
+                        {
+                            "x": 0.38,
+                            "z": 0.147
+                        },
+                        {
+                            "x": 0.29,
+                            "z": 0.156
+                        },
+                        {
+                            "x": 0.29,
+                            "z": 0.266
+                        },
+                        {
+                            "x": 0.29,
+                            "z": 0.366
+                        }
+                    ],
+                    "object_count": 7,
+                    "object_type": "Workbench",
+                    "width": 0.103
+                },
+                {
+                    "depth": 0.12,
+                    "id": "SH",
+                    "object_coordinate": [
+                        {
+                            "x": 0.005,
+                            "z": 0.046
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.155
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.264
+                        },
+                        {
+                            "x": 0.005,
+                            "z": 0.373
+                        }
+                    ],
+                    "object_count": 4,
+                    "object_type": "Shelf",
+                    "width": 0.123
+                }
+            ],
+            "total_object": 11
+        }
+    }
+}
