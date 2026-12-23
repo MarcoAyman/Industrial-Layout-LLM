@@ -1,136 +1,109 @@
-# Industrial-Layout-LLM: Generative 2D Work Area Design
+# Industrial Layout Generation with a Fine-Tuned Llama 3.2-1B
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Llama-3](https://img.shields.io/badge/Model-Llama--3.2--1B-orange)](https://huggingface.co/meta-llama/Llama-3.2-1B)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Weights & Biases](https://img.shields.io/badge/Weights_&_Biases-Enabled-gold)](https://wandb.ai/)
+Master's thesis, University of Hildesheim, in collaboration with Halocline GmbH (2025):
+*Leveraging Large Language Models for Generating 2D Layout in Industrial Work Areas.*
 
-An industrial-grade framework for fine-tuning Large Language Models (LLMs) to generate optimized 2D layouts for work areas. This project leverages **Llama-3.2-1B** and **QLoRA (4-bit Quantized Low-Rank Adaptation)** to transform user specifications into valid, non-overlapping JSON layout configurations.
+The model turns a short JSON specification of a work area (area size, object types, counts and
+sizes) into a complete 2D layout as JSON. Workbenches must form a U-shape, shelves must stand in a
+line along the boundary, objects keep their clearances and must not overlap. Any field of the
+specification can be left out, and the model fills in the rest.
 
----
+![Project framework](docs/Project_Framework.jpg)
 
-## 🎯 Project Overview
-Designing industrial layouts (workbenches, shelves, and machinery) involves complex spatial constraints. This project treats layout generation as a structured sequence-to-sequence problem, training an LLM to understand:
-- **Spatial Relationships:** Adhering to U-shaped arrangements for workbenches and linear alignment for shelves.
-- **Constraint Satisfaction:** Ensuring zero object overlap and adhering to boundary dimensions.
-- **Attribute Masking:** Maintaining robustness when generating full layouts from partial or highly-masked user specifications.
+## Results
 
+### Thesis (2025)
 
+Llama 3.2-1B-Instruct fine-tuned with LoRA and 8-bit quantization on one 8 GB GPU.
+Spatial accuracy is the share of generated layouts that pass all spatial rules
+(U-shaped workbenches, linear shelves, clearances, no overlaps). Source: thesis report, Tables 5.1 and 5.2.
 
----
+| Prompt fields masked | Spatial accuracy | Object type match | Total area consistency |
+|---|---|---|---|
+| None | 1.000 | 1.00 | 1.00 |
+| 50% | 0.944 | 1.00 | 1.00 |
+| 90% | 0.924 | 1.00 | 1.00 |
 
-## 🏗️ Project Structure
-The repository follows a professional modular software engineering layout, separating core logic into a dedicated `src/` package.
+### This repository (January 2026 re-implementation)
 
-```text
-layout-llm-industrial/
-├── config/                  # YAML configurations for Hyperparams & Paths
-├── data/                    # Dataset management (Raw JSONs and HF Processed)
-├── checkpoints/             # Saved LoRA adapters and optimizer states (.pt)
-├── src/                     # Core Engine Room
-│   ├── core/                # Model & Tokenizer Factory (Quantization logic)
-│   ├── data_loader/         # Normalization, Tokenization, and Masking logic
-│   ├── training/            # Advanced Training Engine
-│   │   ├── trainer.py       # LayoutTrainer: Main loop with Gradient Accumulation
-│   │   ├── logger.py        # WandB Integration & Step/Epoch logging
-│   │   ├── evaluator.py     # Validation loop (Loss & Perplexity metrics)
-│   │   └── checkpoint_handler.py # Robust state saving/loading for QLoRA
-│   ├── inference/           # Generation engine and Prompt Engineering
-│   ├── evaluation/          # Quantitative thesis metrics (NOC, TAC, ODC)
-│   └── visualization/       # Matplotlib-based rendering for qualitative analysis
-├── run_data_pipeline.py     # Aggregates and prepares HF datasets
-├── run_train.py             # Entry: Executes the Fine-Tuning pipeline
-├── run_generation_main.py   # Entry: Runs batch inference on the test set
-├── run_evaluation_main.py   # Entry: Computes quantitative performance reports
-├── run_visualization.py     # Entry: Generates qualitative comparison plots
-├── clear_gpu.py             # Utility: Deep VRAM cleanup (GC & CUDA cache)
-└── inspect_data.py          # Utility: Verifies tokenized data samples
+The same task re-implemented with QLoRA (4-bit). Evaluated on 201 held-out specifications, three
+generations each (603), with every per-object field masked with probability 0.5. The numbers below
+are produced by `run_evaluation_main.py` from the files in `inference_results/`.
+
+| Measure | Result |
+|---|---|
+| Generations that parse as layout JSON (after JSON repair) | 583 of 603 (96.7%) |
+| Spatial accuracy (all rules passed) | 580 of 583 (99.5%) |
+| No overlaps / U-shaped workbenches / linear shelves | 580 / 583 / 583 of 583 |
+| Object count error, mean of \|N_gen − N_prompt\| / N_prompt | 0.072 (316 of 583 exact) |
+| Total area consistency | 1.000 |
+| Validation loss / perplexity after one epoch | 0.210 / 1.23 |
+
+The spatial checks are rule-based heuristics over the generated coordinates, not a
+review by a layout planner.
+
+## Thesis setup vs. this repository
+
+| | Thesis (2025) | This repository (2026) |
+|---|---|---|
+| Base model | Llama 3.2-1B-Instruct | Llama 3.2-1B-Instruct |
+| Fine-tuning | LoRA, rank 8, alpha 16 | QLoRA, rank 16, alpha 16 |
+| Quantization | 8-bit, mixed precision | 4-bit NF4 with double quantization |
+| LoRA targets | q, k, v, o projections | q, k, v, o projections |
+| Trainable parameters | 1.70M (0.14%) | 3.41M (0.28%) |
+| Data | 4,600 augmented layouts | 4,008 layouts from 8 base designs (3,807 train/validation, 201 test) |
+| Training | 2 epochs, batch 1, learning rate 1e-3 | 1 epoch, batch 2 with 8 accumulation steps, learning rate 1e-4 |
+| GPU | NVIDIA RTX 2070 (8 GB) | NVIDIA RTX 5070 Ti Laptop GPU |
+
+## Repository layout
 
 ```
+config/config.yaml        model, LoRA, data, training and inference settings
+data/raw_data/            8 base layouts, their generator scripts and 500 variations each
+data/processed/           tokenizer-ready train/validation and test splits (Hugging Face datasets)
+src/core/                 model and tokenizer loading (4-bit quantization, LoRA adapters)
+src/data_loader/          normalization, prompt masking and tokenization
+src/training/             training loop, validation loss and perplexity, checkpoints, W&B logging
+src/inference/            generation engine, prompt builder, JSON repair
+src/evaluation/           thesis metrics: object count, area and dimension consistency, spatial rules
+src/visualization/        renders generated and ground-truth layouts side by side
+final_model/              trained LoRA adapter and tokenizer
+inference_results/        generated layouts, evaluation_report.csv, rendered comparisons
+training_results/         loss and perplexity history
+docs/                     thesis report, defence slides and framework diagram
+```
 
----
+## Run
 
-## 📝 Detailed File Breakdown
-
-### 🛠️ Execution Entry Points (Root)
-
-* **`run_train.py`**: The orchestration script for training. It builds the model via `src.core`, prepares data via `src.data_loader`, and hands over control to the `LayoutTrainer`.
-* **`run_data_pipeline.py`**: Locates local generators in `raw_data`, normalizes coordinates to a unit square, and saves the final HuggingFace datasets.
-* **`run_generation_main.py`**: Performs batch inference. It uses the `InferenceEngine` to generate multiple samples per prompt, utilizing `json_repair` to fix LLM syntax errors.
-* **`run_visualization.py`**: Translates JSON coordinates into 2D floor plans. This is the primary tool for verifying **U-shape** and **Linear** arrangement adherence.
-
-### 🧠 Core Training Modules (`src/training/`)
-
-* **`trainer.py`**: Implements the `LayoutTrainer`. It supports **Mixed Precision (FP16/BF16)** via `GradScaler` and handles gradient accumulation for large effective batch sizes.
-* **`checkpoint_handler.py`**: A critical component for QLoRA. It saves only the **trainable LoRA adapters**, preventing errors caused by trying to save/reload 4-bit quantized base weights.
-* **`logger.py`**: Synchronizes training progress with **Weights & Biases (W&B)**. It tracks "raw" steps vs "accumulated" steps and logs sample predictions for real-time monitoring.
-* **`evaluator.py`**: Computes validation loss and **Perplexity** during the training process to monitor for over-fitting.
-
----
-
-## 🚀 Execution Flow
-
-### 1. Data Preparation
+Requires Python 3.11, a CUDA GPU and access to `meta-llama/Llama-3.2-1B-Instruct` on Hugging Face.
 
 ```bash
-python run_data_pipeline.py
+pip install -r requirements.txt
 
+python run_data_pipeline.py     # normalize layouts, mask prompts, build the datasets
+python run_train.py             # fine-tune with QLoRA, save the adapter to final_model/
+python run_generation_main.py   # generate three layouts per test specification
+python run_evaluation_main.py   # write inference_results/evaluation_report.csv
+python run_visualization.py     # render predicted vs. ground-truth layouts
 ```
 
-*Normalizes coordinates  Generates Masked Prompts  Saves HF Datasets.*
+Training logs to Weights & Biases: run `wandb login` first, or set `WANDB_MODE=offline`.
 
-### 2. Fine-Tuning (LoRA)
+## Metrics
 
-```bash
-python run_train.py
+- **Object count (NOC):** relative error between the generated number of objects and the number
+  requested in the specification; skipped when the count is masked.
+- **Total area consistency (TAC):** 1 minus the relative difference between requested and generated area.
+- **Object dimensions (ODC):** relative difference between requested and generated workbench and shelf sizes.
+- **Spatial accuracy:** 1 if the layout has no overlaps, U-shaped workbenches and linear shelves, else 0.
 
-```
-
-*Initializes Llama-3 (4-bit)  Injects LoRA Adapters  Starts WandB Logging  Trains and saves Checkpoints.*
-
-### 3. Benchmarking & Evaluation
-
-```bash
-python run_generation_main.py
-python run_evaluation_main.py
-
-```
-
-*Batch generates samples  Computes statistical metrics (NOC Accuracy, Spatial Validity).*
-
-### 4. Qualitative Analysis
-
-```bash
-python run_visualization.py
-
-```
-
-*Renders side-by-side PNG comparisons of Ground Truth vs. Predicted Layouts.*
-
----
-
-## 📊 Evaluation Metrics
-
-As defined in the thesis, the model is evaluated on:
-
-1. **NOC (Number of Objects):** Ability to match the count requested in the prompt.
-2. **ODC (Object Dimensions):** Consistency in object sizes across generation.
-3. **Spatial Accuracy:** Binary check for zero overlaps and adherence to arrangement heuristics (U-shape/Linear).
-
----
-
-### 📜 Citation
+## Citation
 
 ```bibtex
 @mastersthesis{hanna2025llm,
-  title={Leveraging Large Language Models for Generating 2D Layout in Industrial Work Areas},
-  author={Hanna, Marco},
-  school={University of Hildesheim},
-  year={2025}
+  title  = {Leveraging Large Language Models for Generating 2D Layout in Industrial Work Areas},
+  author = {Hanna, Marco},
+  school = {University of Hildesheim},
+  year   = {2025}
 }
-
-```
-
-```
-
 ```

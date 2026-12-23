@@ -3,7 +3,10 @@ import json
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-input_directory = "/home/marco-hanna/Downloads/Master Degree/layout-llm-industrial/data/third_layout"
+import sys
+
+# Folder of layout JSON files to plot (default: the third base layout next to this script)
+input_directory = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "third_layout")
 # Function to plot a single layout
 def plot_layout(layout, layout_id):
     # Extract total area dimensions

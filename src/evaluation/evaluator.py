@@ -56,17 +56,17 @@ class Evaluator:
                 for key, gen_layout in outputs.items():
                     if not isinstance(gen_layout, dict): continue
                     
-                    # --- Consistency Metrics [cite: 303, 316, 326] ---
+                    # --- Consistency Metrics ---
                     noc = ConsistencyMetrics.calculate_noc(input_spec, gen_layout)
                     tac = ConsistencyMetrics.calculate_tac(input_spec, gen_layout)
                     odc = ConsistencyMetrics.calculate_odc(input_spec, gen_layout)
                     
-                    # --- Spatial Accuracy [cite: 336] ---
+                    # --- Spatial Accuracy ---
                     no_overlap = SpatialMetrics.check_overlap(gen_layout)
                     linear_shelf = SpatialMetrics.check_linear_arrangement(gen_layout)
                     u_shape_wb = SpatialMetrics.check_u_shape(gen_layout)
                     
-                    # Binary Spatial Accuracy [cite: 338]
+                    # Binary Spatial Accuracy
                     # Note: We omit ergonomic clearance here for speed, can be added if collision logic exists
                     is_spatially_accurate = (no_overlap and linear_shelf and u_shape_wb)
                     

@@ -9,30 +9,33 @@ class ConsistencyMetrics:
     @staticmethod
     def calculate_noc(prompt_spec: Dict, gen_layout: Dict) -> float:
         """
-        NOC: Number of Objects Consistency.
-        Formula: |N_gen - N_prompt| / N_prompt
-        Returns: Error rate (0.0 is perfect consistency).
+        NOC: Number of Objects Consistency (thesis Eq. 5.1).
+        Formula: |N_gen - N_prompt| / N_prompt, computed only when the prompt states the count.
+        N_prompt is the prompt's "total_object"; if that field is masked, the count is skipped
+        (NaN), as in the thesis. Masked per-object counts are never counted as 1.
+        Returns: Error rate (0.0 is perfect consistency), or NaN when the count is masked.
         """
         try:
-            # Extract object lists
-            prompt_objs = prompt_spec.get("objects", [])
-            gen_objs = gen_layout.get("objects", [])
-            
-            # Calculate counts based on 'object_count' key if present, else list length
-            n_prompt = sum([obj.get("object_count", 1) for obj in prompt_objs])
-            n_gen = sum([obj.get("object_count", 1) for obj in gen_objs])
-            
-            if n_prompt == 0:
-                return 0.0 if n_gen == 0 else 1.0
-            
+            n_prompt = prompt_spec.get("total_object")
+            if not isinstance(n_prompt, (int, float)) or n_prompt <= 0:
+                return float("nan")
+
+            # Generated count: each object's "object_count", else the number of its coordinates
+            n_gen = 0
+            for obj in gen_layout.get("objects", []):
+                count = obj.get("object_count")
+                if not isinstance(count, (int, float)):
+                    count = len(obj.get("object_coordinate", []))
+                n_gen += count
+
             return abs(n_gen - n_prompt) / n_prompt
         except Exception:
-            return 0.0
+            return float("nan")
 
     @staticmethod
     def calculate_tac(prompt_spec: Dict, gen_layout: Dict) -> float:
         """
-        TAC: Total Area Consistency[cite: 316].
+        TAC: Total Area Consistency.
         Formula: 1 - (|A_gen - A_prompt| / A_prompt)
         Returns: Accuracy score (1.0 is perfect).
         """
@@ -53,7 +56,7 @@ class ConsistencyMetrics:
     @staticmethod
     def calculate_odc(prompt_spec: Dict, gen_layout: Dict) -> float:
         """
-        ODC: Object Dimension Consistency[cite: 326].
+        ODC: Object Dimension Consistency.
         Formula: |O_dim - P_dim| / P_dim
         """
         errors = []
@@ -71,7 +74,7 @@ class ConsistencyMetrics:
             matches = [g for g in g_objs if g.get("object_type", "").lower() == p_type]
             
             if not matches:
-                continue # If masked or missing, we skip [cite: 326]
+                continue # If masked or missing, we skip
 
             # Compare dimensions for the first match found (Heuristic)
             # In a full system, you might use the Hungarian algorithm for optimal matching
@@ -92,12 +95,12 @@ class ConsistencyMetrics:
 
 class SpatialMetrics:
     """
-    Implements Spatial Accuracy Metrics (Section 5.2.2)[cite: 336].
+    Implements Spatial Accuracy Metrics (Section 5.2.2).
     """
     
     @staticmethod
     def check_overlap(layout: Dict) -> bool:
-        """Checks if objects overlap[cite: 347, 356]."""
+        """Checks if objects overlap."""
         objects = layout.get("objects", [])
         boxes = []
         
@@ -130,7 +133,7 @@ class SpatialMetrics:
 
     @staticmethod
     def check_linear_arrangement(layout: Dict) -> bool:
-        """Checks if shelves are linear[cite: 342, 353]."""
+        """Checks if shelves are linear."""
         shelves = [o for o in layout.get("objects", []) if "shelf" in o.get("object_type", "").lower()]
         if len(shelves) < 3: return True # Trivial case
         
@@ -149,7 +152,7 @@ class SpatialMetrics:
     @staticmethod
     def check_u_shape(layout: Dict) -> bool:
         """
-        Checks if workbenches form a U-shape[cite: 341, 352].
+        Checks if workbenches form a U-shape.
         Heuristic: Workbenches should have significant variance in BOTH X and Z axes,
         and not be purely linear.
         """
