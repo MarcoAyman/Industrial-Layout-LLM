@@ -8,6 +8,13 @@ sizes) into a complete 2D layout as JSON. Workbenches must form a U-shape, shelv
 line along the boundary, objects keep their clearances and must not overlap. Any field of the
 specification can be left out, and the model fills in the rest.
 
+<p align="center">
+  <a href="docs/media/thesis-overview.mp4">
+    <img src="docs/media/thesis-overview.gif" alt="Overview animation: a real masked JSON specification is typed in, the fine-tuned Llama 3.2-1B with a LoRA adapter streams the layout JSON while workbenches and shelves are drawn next to the ground truth, one generation with overlapping objects is highlighted, and the thesis and re-implementation results are shown as bars and figures" width="900">
+  </a>
+</p>
+<p align="center"><sub>74 s overview rendered from this repository's data and results by docs/media/render_overview.py (<a href="docs/media/thesis-overview.mp4">MP4</a>).</sub></p>
+
 ![Project framework](docs/Project_Framework.jpg)
 
 ## Results
@@ -71,6 +78,7 @@ final_model/              trained LoRA adapter and tokenizer
 inference_results/        generated layouts, evaluation_report.csv, rendered comparisons
 training_results/         loss and perplexity history
 docs/                     thesis report, defence slides and framework diagram
+docs/media/               overview video (MP4 and GIF) and render_overview.py, the script that draws it
 ```
 
 ## Run
